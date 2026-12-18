@@ -8,10 +8,10 @@ namespace Config {
     public static double WIDTH_RATIO = 1.0;
     public static double CONTROL_RATIO = 0.8;
 
-    public static string LAUNCHER_CMD = "rofi -show drun";
+    public static string LAUNCHER_CMD;
     public static bool ANIMATION_ENABLED = true;
     public static int ANIMATION_DURATION = 800;
-    public static string ANIMATION_EASING = "ease_out_back";
+    public static string ANIMATION_EASING;
 
     private static bool loaded = false;
 
@@ -22,8 +22,8 @@ namespace Config {
         LAUNCHER_CMD = "rofi -show drun";
         ANIMATION_EASING = "ease_out_back";
 
-        string config_dir = Path.build_filename(Environment.get_user_config_dir(), "gtk-shelf-x11");
-        string config_file = Path.build_filename(config_dir, "config.json");
+        string config_dir = GLib.Path.build_filename(Environment.get_user_config_dir(), "gtk-shelf-x11");
+        string config_file = GLib.Path.build_filename(config_dir, "config.json");
 
         if (!FileUtils.test(config_file, FileTest.EXISTS)) {
             DirUtils.create_with_parents(config_dir, 0755);
