@@ -92,15 +92,3 @@ valac \
 | `ANIMATION_DURATION` | `int` | `800` | アニメーションの継続時間（ミリ秒）。 |
 | `ANIMATION_EASING` | `string` | `"ease_out_back"` | イージング関数（`linear`, `ease_out_quad`, `ease_out_cubic`, `ease_out_back`）。 |
 
----
-
-## ファイル構成
-
-```text
-vala-gtk-shelf-x11/
-├── main.vala          # エントリポイント（設定読み込み・Wnckクライアント種別宣言・Gtk.Application起動）
-├── dock_window.vala   # ドック本体・タスクバー・ランチャー・時計・CSS描画
-├── config.vala        # JSON設定ファイルの読み込みおよび既定値の自動生成
-├── animation.vala     # 各種イージング関数を備えた軽量アニメーター
-└── x11_utils.vala     # _NET_WM_STRUT / _NET_WM_STRUT_PARTIAL の設定処理
-```
