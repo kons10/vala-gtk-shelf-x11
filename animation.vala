@@ -24,7 +24,7 @@ namespace Animation {
         private string easing_func;
 
         public Animator(int duration_ms, owned UpdateCallback update_cb, owned CompleteCallback? complete_cb = null, string easing_func = "ease_out_quad") {
-            this.duration = duration_ms / 1000.0;
+            this.duration = double.max(duration_ms / 1000.0, 0.001);
             this.update_cb = (owned) update_cb;
             this.complete_cb = (owned) complete_cb;
             this.easing_func = easing_func;
@@ -49,7 +49,8 @@ namespace Animation {
             double progress = double.min(elapsed / this.duration, 1.0);
 
             double eased_value = 0;
-            if (this.easing_func == "ease_out_back") eased_value = Easing.ease_out_back(progress);
+            if (this.easing_func == "linear") eased_value = Easing.linear(progress);
+            else if (this.easing_func == "ease_out_back") eased_value = Easing.ease_out_back(progress);
             else if (this.easing_func == "ease_out_cubic") eased_value = Easing.ease_out_cubic(progress);
             else eased_value = Easing.ease_out_quad(progress);
 
